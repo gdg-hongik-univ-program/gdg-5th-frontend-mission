@@ -1,6 +1,8 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function Navbar({ pageNum, setPageNum }) {
+  const nav = useNavigate();
   return (
     <nav className="flex items-center py-4 px-50 bg-white shadow-sm">
       <img src="../../public/gdg_logo.svg" alt="GDG Logo" className="h-15 mr-6" />
@@ -35,7 +37,7 @@ function Navbar({ pageNum, setPageNum }) {
       </div>
       <button
         className="ml-2 px-4 py-2 rounded bg-white-0 border-blue-400 hover:bg-blue-100 text-blue-400 text-xl ml-auto focus:outline-none border-2"
-        onClick={() => console.log('관리자 페이지 클릭')}
+        onClick={() => nav("/admin")}
       >
       관리자
       </button>
